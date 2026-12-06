@@ -19,7 +19,7 @@ Type `/pr`, or the agent reaches for it automatically whenever it is writing a P
 Three sections, in this order:
 
 - **Summary**: one or more small visuals, each placed next to the short text it supports. Use one, sometimes several, rarely all of them. Keep only the calls, files, props, and boundaries the reviewer needs.
-- **Evidence**: a before and after. A screenshot is the strongest evidence when the change is visual and the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can take one. Otherwise, use the exact test that failed and now passes, written as pseudocode, or the console output that changed.
+- **Evidence**: one heading per changed thing, each with its own before and after. A screenshot is the strongest evidence when the change is visual and the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can take one. Otherwise, use the exact test that failed and now passes, written as pseudocode, or the console output that changed.
 - **Merge Danger**: whether the change is a **one-way door** or a **two-way door**, and its **blast radius**. A two-way door is cheap to reverse; a one-way door (a destructive migration, a public API removal, a hard-to-reverse decision) is not. Blast radius names what could break if the change is wrong: layout shift, consumers of an API, mobile responsiveness.
 
 The door call is the leading idea. It changes "is this safe to merge?" from a gut feeling into a stated claim the reviewer can disagree with. It also tells them where to spend their [human review](https://www.aihero.dev/ai-coding-dictionary/human-review). Skim a two-way door with a small blast radius, and read a one-way door slowly.
@@ -57,6 +57,10 @@ No. It writes the body at one point in time, and a PR that changes under review 
 **My change has no UI. What goes in Evidence?**
 
 Everything except the screenshot. The screenshot is the strongest evidence only when the change is visual. For a migration, a background job or a refactor, the evidence is the exact test that failed before and passes now, or the console output that changed. "Tests are green" on its own is a claim, not a before and after.
+
+**Where do the screenshots go?**
+
+Each one sits right under its Before or After line, with a caption that says what it shows. The agent crops it to the element that changed and outlines that element in red first, so you see the change without hunting for it. On your machine, the agent uploads the images and links them. When a worker uploads screenshots for the agent, as in a factory run, the agent links each one by file name (`screenshot:<file>.png`) and the worker swaps in the URL.
 
 **Can it mark the body as written by an LLM?**
 
